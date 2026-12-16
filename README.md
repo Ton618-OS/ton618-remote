@@ -6,7 +6,7 @@ TON 618 it keeps running in the background and starts again by itself.
 
 Only the program's releases live in this repository.
 
-- Linux, any distribution, Intel/AMD or ARM. Windows 10 or 11, Intel/AMD.
+- Linux, any distribution, Intel/AMD or ARM. Windows 10 or 11, Intel/AMD. Android phones (64-bit ARM) in Termux.
 - Installs in your own profile. Needs no administrator.
 - Talks only to the one TON 618 it paired with, encrypted end to end, with keys made when you pair.
 
@@ -20,13 +20,20 @@ Linux:
 curl -fsSL https://github.com/Ton618-OS/ton618-node/releases/latest/download/ton-node-setup.sh -o ton-node-setup.sh && sh ton-node-setup.sh
 ```
 
+Android phone: install Termux from F-Droid (and Termux:Boot, to start it with the phone; open Termux:Boot once). In Termux, the same
+command as Linux:
+
+```sh
+curl -fsSL https://github.com/Ton618-OS/ton618-node/releases/latest/download/ton-node-setup.sh -o ton-node-setup.sh && sh ton-node-setup.sh
+```
+
 Windows 10 or 11 (PowerShell or Windows Terminal):
 
 ```powershell
 curl.exe -fsSLo ton-node.exe https://github.com/Ton618-OS/ton618-node/releases/latest/download/ton-node.exe; .\ton-node.exe
 ```
 
-It puts itself in `~/.ton-node` (Linux) or `%LOCALAPPDATA%\ton-node` (Windows) and opens its panel in that same terminal.
+It puts itself in `~/.ton-node` (Linux and Termux) or `%LOCALAPPDATA%\ton-node` (Windows) and opens its panel in that same terminal.
 
 On Windows, if a window says Windows protected your PC, press More info, then Run anyway (the program is not signed yet).
 
@@ -53,7 +60,7 @@ In TON 618 open Computers > Add a computer. The computer appears in the list aft
 
 1. Press Pair.
 2. Type the six digits from the panel.
-3. Choose how its jobs run: in a box (apart from your files; Linux) or free (as your user). Windows runs free only for now.
+3. Choose how its jobs run: in a box (apart from your files; Linux) or free (as your user). Windows and Android run free only for now.
 4. Press Pair.
 
 The panel says Paired. You can close the terminal: the program keeps running in the background.
@@ -69,6 +76,10 @@ It starts again by itself:
 
 - Linux: as a service of your user (`ton-node.service`). With lingering it starts when the computer starts; otherwise when you sign in.
   Check it with `systemctl --user status ton-node`.
+- Android: when the phone starts, through Termux:Boot (its script is `~/.termux/boot/ton-node`; it keeps the phone awake with
+  `termux-wake-lock`). In Android's battery settings, let Termux run unrestricted, or Android may stop it.
+  Termux reaches the phone's photos and downloads only after `termux-setup-storage` and your yes: leave it off unless you want
+  TON 618's jobs to work with those files.
 - Windows: when you sign in, with no window (`ton-node-quiet.exe` in the Run list of your user). You see `ton-node.exe` in Task Manager.
 
 To open the panel again (to see its state, or to unpair with `u` twice):
