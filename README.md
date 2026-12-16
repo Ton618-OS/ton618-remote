@@ -17,13 +17,13 @@ Open a terminal on the computer you want to add.
 Linux:
 
 ```sh
-curl -fsSL https://github.com/GabCenR/ton618-node/releases/latest/download/ton-node-setup.sh -o ton-node-setup.sh && sh ton-node-setup.sh
+curl -fsSL https://github.com/Ton618-OS/ton618-node/releases/latest/download/ton-node-setup.sh -o ton-node-setup.sh && sh ton-node-setup.sh
 ```
 
 Windows 10 or 11 (PowerShell or Windows Terminal):
 
 ```powershell
-curl.exe -fsSLo ton-node.exe https://github.com/GabCenR/ton618-node/releases/latest/download/ton-node.exe; .\ton-node.exe
+curl.exe -fsSLo ton-node.exe https://github.com/Ton618-OS/ton618-node/releases/latest/download/ton-node.exe; .\ton-node.exe
 ```
 
 It puts itself in `~/.ton-node` (Linux) or `%LOCALAPPDATA%\ton-node` (Windows) and opens its panel in that same terminal.
