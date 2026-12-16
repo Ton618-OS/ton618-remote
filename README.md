@@ -98,6 +98,14 @@ how jobs run and how it starts; `u` twice unpairs it, `q` closes the panel (it k
 Each side sees the other: unpair or uninstall it here while TON 618 is connected, and TON 618 drops it from Computers at once;
 remove it in TON 618 with "Remove here only" and it unpairs itself here (the program stays installed).
 
+## Full control for agents
+
+On a computer whose jobs run free, you can turn on "Full control for agents" in TON 618's Computers. Then TON 618's agents may use
+it as their own, each step at the agent's permission level: read and write files in any folder, open a terminal of their own there
+(you see it in that computer's Terminal tab), and start programs that keep running after TON 618 restarts (from 0.9.0), which they
+can list, read and stop. Erasing or turning off the computer, this program's own files and files that hold a key still wait for
+you. Turning the switch off closes their terminals and stops their programs.
+
 ## Updating
 
 Run the setup command again: it puts the new program in place, and the one serving now ends and starts again as the new one, still
