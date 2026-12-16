@@ -102,8 +102,9 @@ remove it in TON 618 with "Remove here only" and it unpairs itself here (the pro
 
 Run the setup command again: it puts the new program in place, and the one serving now ends and starts again as the new one, still
 paired. From 0.8.0 you can also press Update on this computer in TON 618's Computers (it shows the version it runs): TON 618 sends the
-new program, which is checked (whole, and that it runs as the version it was sent as) before it takes this one's place. A computer whose
-jobs run in a box takes no update from TON 618 unless you turn it on here: `ton618-remote policy --updates on`.
+new program, which is checked (whole, and that it runs as the version it was sent as) before it takes this one's place. From 0.8.2 every
+computer takes it, its jobs boxed or free, unless you turn updates off here: `ton618-remote policy --updates off` (0.8.0 and 0.8.1
+take none while boxed until `ton618-remote policy --updates on`).
 
 To see the version installed: `ton618-remote version`.
 
