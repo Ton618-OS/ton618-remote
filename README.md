@@ -1,6 +1,9 @@
-# TON 618 node
+# TON 618 Remote
 
-TON 618 node is the small program you put on a computer so that your TON 618 can use it: run jobs there (tests, builds, scripts),
+(Named TON 618 node, `ton-node`, until 0.6.0. On a computer or phone that has it, run the setup command below: it moves the old
+install to the new name by itself and stays paired.)
+
+TON 618 Remote is the small program you put on a computer so that your TON 618 can use it: run jobs there (tests, builds, scripts),
 open a terminal on it, and read or write files in folders you choose. It runs from a terminal, shows a code, and once paired with your
 TON 618 it keeps running in the background and starts again by itself.
 
@@ -17,23 +20,23 @@ Open a terminal on the computer you want to add.
 Linux:
 
 ```sh
-curl -fsSL https://github.com/Ton618-OS/ton618-node/releases/latest/download/ton-node-setup.sh -o ton-node-setup.sh && sh ton-node-setup.sh
+curl -fsSL https://github.com/Ton618-OS/ton618-remote/releases/latest/download/ton618-remote-setup.sh -o ton618-remote-setup.sh && sh ton618-remote-setup.sh
 ```
 
 Android phone: install Termux from F-Droid (and Termux:Boot, to start it with the phone; open Termux:Boot once). In Termux, the same
 command as Linux:
 
 ```sh
-curl -fsSL https://github.com/Ton618-OS/ton618-node/releases/latest/download/ton-node-setup.sh -o ton-node-setup.sh && sh ton-node-setup.sh
+curl -fsSL https://github.com/Ton618-OS/ton618-remote/releases/latest/download/ton618-remote-setup.sh -o ton618-remote-setup.sh && sh ton618-remote-setup.sh
 ```
 
 Windows 10 or 11 (PowerShell or Windows Terminal):
 
 ```powershell
-curl.exe -fsSLo ton-node.exe https://github.com/Ton618-OS/ton618-node/releases/latest/download/ton-node.exe; .\ton-node.exe
+curl.exe -fsSLo ton618-remote.exe https://github.com/Ton618-OS/ton618-remote/releases/latest/download/ton618-remote.exe; .\ton618-remote.exe
 ```
 
-It puts itself in `~/.ton-node` (Linux and Termux) or `%LOCALAPPDATA%\ton-node` (Windows) and opens its panel in that same terminal.
+It puts itself in `~/.ton618-remote` (Linux and Termux) or `%LOCALAPPDATA%\ton618-remote` (Windows) and opens its panel in that same terminal.
 
 On Windows, if a window says Windows protected your PC, press More info, then Run anyway (the program is not signed yet).
 
@@ -74,18 +77,18 @@ A wrong code makes the panel show a new one. After five wrong codes it stops: st
 
 It starts again by itself:
 
-- Linux: as a service of your user (`ton-node.service`). With lingering it starts when the computer starts; otherwise when you sign in.
-  Check it with `systemctl --user status ton-node`.
-- Android: when the phone starts, through Termux:Boot (its script is `~/.termux/boot/ton-node`; it keeps the phone awake with
+- Linux: as a service of your user (`ton618-remote.service`). With lingering it starts when the computer starts; otherwise when you sign in.
+  Check it with `systemctl --user status ton618-remote`.
+- Android: when the phone starts, through Termux:Boot (its script is `~/.termux/boot/ton618-remote`; it keeps the phone awake with
   `termux-wake-lock`). In Android's battery settings, let Termux run unrestricted, or Android may stop it.
   Termux reaches the phone's photos and downloads only after `termux-setup-storage` and your yes: leave it off unless you want
   TON 618's jobs to work with those files.
-- Windows: when you sign in, with no window (`ton-node-quiet.exe` in the Run list of your user). You see `ton-node.exe` in Task Manager.
+- Windows: when you sign in, with no window (`ton618-remote-quiet.exe` in the Run list of your user). You see `ton618-remote.exe` in Task Manager.
 
 To open the panel again (to see its state, or to unpair with `u` twice):
 
-- Linux: `~/.ton-node/bin/ton-node setup --dir ~/.ton-node/state`
-- Windows: `& "$env:LOCALAPPDATA\ton-node\bin\ton-node.exe"`
+- Linux: `~/.ton618-remote/bin/ton618-remote setup --dir ~/.ton618-remote/state`
+- Windows: `& "$env:LOCALAPPDATA\ton618-remote\bin\ton618-remote.exe"`
 
 ## 5. What this computer allows
 
@@ -94,18 +97,18 @@ Its own policy is set only on this computer. TON 618 cannot loosen it. It prints
 Linux:
 
 ```sh
-~/.ton-node/bin/ton-node policy --dir ~/.ton-node/state                     # show it
-~/.ton-node/bin/ton-node policy --dir ~/.ton-node/state boxed              # jobs in a box (needs bubblewrap)
-~/.ton-node/bin/ton-node policy --dir ~/.ton-node/state free               # jobs as your user
-~/.ton-node/bin/ton-node policy --dir ~/.ton-node/state --terminal off     # no terminal from TON 618
-~/.ton-node/bin/ton-node policy --dir ~/.ton-node/state --folders /home/me/projects:/srv/data
-~/.ton-node/bin/ton-node policy --dir ~/.ton-node/state --jobs 4 --memory 8192 --network off
+~/.ton618-remote/bin/ton618-remote policy --dir ~/.ton618-remote/state                     # show it
+~/.ton618-remote/bin/ton618-remote policy --dir ~/.ton618-remote/state boxed              # jobs in a box (needs bubblewrap)
+~/.ton618-remote/bin/ton618-remote policy --dir ~/.ton618-remote/state free               # jobs as your user
+~/.ton618-remote/bin/ton618-remote policy --dir ~/.ton618-remote/state --terminal off     # no terminal from TON 618
+~/.ton618-remote/bin/ton618-remote policy --dir ~/.ton618-remote/state --folders /home/me/projects:/srv/data
+~/.ton618-remote/bin/ton618-remote policy --dir ~/.ton618-remote/state --jobs 4 --memory 8192 --network off
 ```
 
-On Windows use the same commands with `& "$env:LOCALAPPDATA\ton-node\bin\ton-node.exe"` and `--dir "$env:LOCALAPPDATA\ton-node\state"`.
+On Windows use the same commands with `& "$env:LOCALAPPDATA\ton618-remote\bin\ton618-remote.exe"` and `--dir "$env:LOCALAPPDATA\ton618-remote\state"`.
 Separate folders with `;`, for example `--folders "C:\Users\me\Projects;D:\Data"`.
 
-To try everything a job needs and see what is missing: `ton-node check --dir <its folder>`.
+To try everything a job needs and see what is missing: `ton618-remote check --dir <its folder>`.
 
 ## 6. Remove it
 
@@ -114,10 +117,10 @@ its start at sign-in, and (Linux) the line TON 618 added to `~/.ssh/authorized_k
 
 On the computer itself:
 
-- Linux: `~/.ton-node/bin/ton-node uninstall --dir ~/.ton-node/state`
-- Windows: `& "$env:LOCALAPPDATA\ton-node\bin\ton-node.exe" uninstall --dir "$env:LOCALAPPDATA\ton-node\state"`
+- Linux: `~/.ton618-remote/bin/ton618-remote uninstall --dir ~/.ton618-remote/state`
+- Windows: `& "$env:LOCALAPPDATA\ton618-remote\bin\ton618-remote.exe" uninstall --dir "$env:LOCALAPPDATA\ton618-remote\state"`
 
-To only unpair it and keep it installed, press `u` twice on its panel, or run `ton-node unpair --dir <its folder>`.
+To only unpair it and keep it installed, press `u` twice on its panel, or run `ton618-remote unpair --dir <its folder>`.
 
 ## 7. If something does not work
 
@@ -132,7 +135,7 @@ Other commands: `version`, `notices` (the third-party notices), `key --dir <fold
 Each release has `SHA256SUMS`.
 
 - Linux: `sha256sum -c SHA256SUMS --ignore-missing`
-- Windows: `Get-FileHash ton-node.exe`, then compare with the line in `SHA256SUMS`.
+- Windows: `Get-FileHash ton618-remote.exe`, then compare with the line in `SHA256SUMS`.
 
 ## 9. Notices
 

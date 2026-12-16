@@ -1,9 +1,9 @@
-Third-party code of ton-node (crates/ton-node)
+Third-party code of ton618-remote (crates/ton618-remote)
 
 Written by scripts/rust-licences.py; do not edit by hand.
 
 Every crate of the lock file and its licence. "in it": part of the program on Linux; "in it on Windows": part of
-ton-node.exe only; "in it on Android": part of the phone's program only; the others are only for another system or only run while it is compiled; "never built": an optional
+ton618-remote.exe only; "in it on Android": part of the phone's program only; the others are only for another system or only run while it is compiled; "never built": an optional
 part of another crate that nothing turns on.
 
 aead 0.6.1 | MIT OR Apache-2.0 | in it
@@ -2561,7 +2561,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-MinGW-w64 runtime, linked into ton-node.exe
+MinGW-w64 runtime, linked into ton618-remote.exe
 
 MinGW-w64 runtime licensing
 ***************************
@@ -2830,7 +2830,7 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
 Lesser General Public License for more details.
 
 ================================================================================
-Notices for the Android build of ton-node (ton-node-android-aarch64), linked with the Android NDK r30.
+Notices for the Android build of TON 618 Remote (ton618-remote) (ton618-remote-android-aarch64), linked with the Android NDK r30.
 Its link takes two things into the program: Android's start files (crtbegin_dynamic.o, crtend_android.o, from the Android Open
 Source Project) and LLVM's libunwind. Android's libc, libdl, libm and liblog are the phone's own, used where they are.
 
