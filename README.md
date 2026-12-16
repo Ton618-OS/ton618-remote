@@ -98,6 +98,15 @@ how jobs run and how it starts; `u` twice unpairs it, `q` closes the panel (it k
 Each side sees the other: unpair or uninstall it here while TON 618 is connected, and TON 618 drops it from Computers at once;
 remove it in TON 618 with "Remove here only" and it unpairs itself here (the program stays installed).
 
+## Updating
+
+Run the setup command again: it puts the new program in place, and the one serving now ends and starts again as the new one, still
+paired. From 0.8.0 you can also press Update on this computer in TON 618's Computers (it shows the version it runs): TON 618 sends the
+new program, which is checked (whole, and that it runs as the version it was sent as) before it takes this one's place. A computer whose
+jobs run in a box takes no update from TON 618 unless you turn it on here: `ton618-remote policy --updates on`.
+
+To see the version installed: `ton618-remote version`.
+
 ## 5. What this computer allows
 
 Its own policy is set only on this computer. TON 618 cannot loosen it. It prints the policy after each change.
