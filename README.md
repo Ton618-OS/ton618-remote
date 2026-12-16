@@ -85,10 +85,18 @@ It starts again by itself:
   TON 618's jobs to work with those files.
 - Windows: when you sign in, with no window (`ton618-remote-quiet.exe` in the Run list of your user). You see `ton618-remote.exe` in Task Manager.
 
-To open the panel again (to see its state, or to unpair with `u` twice):
+To open the panel again, type in any terminal there:
 
-- Linux: `~/.ton618-remote/bin/ton618-remote setup --dir ~/.ton618-remote/state`
-- Windows: `& "$env:LOCALAPPDATA\ton618-remote\bin\ton618-remote.exe"`
+```sh
+ton618-remote
+```
+
+(The setup puts that command in `~/.local/bin` on Linux, in `$PREFIX/bin` in Termux, and as a small `ton618-remote.cmd` in your
+WindowsApps folder on Windows; if a terminal does not find it, open a new one.) The panel shows whether TON 618 is connected now,
+how jobs run and how it starts; `u` twice unpairs it, `q` closes the panel (it keeps running).
+
+Each side sees the other: unpair or uninstall it here while TON 618 is connected, and TON 618 drops it from Computers at once;
+remove it in TON 618 with "Remove here only" and it unpairs itself here (the program stays installed).
 
 ## 5. What this computer allows
 
